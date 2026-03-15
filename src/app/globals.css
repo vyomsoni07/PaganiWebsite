@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pagani-bg: #050505;
+  --color-pagani-secondary: #0A0A0C;
+  --color-pagani-carbon: #111214;
+  --color-pagani-metallic: #D6D6D6;
+  --color-pagani-metal: #263434;
+  --color-pagani-bronze: #8C6B3F;
+  --color-pagani-gold: #C9A56A;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-pagani-bg);
+    color: var(--color-pagani-metallic);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-pagani-bg);
+    color: var(--color-pagani-metallic);
+    /* Inter font will be loaded via next/font in layout */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Specific utilities for luxury theme */
+.bg-radial-glow {
+  background: radial-gradient(circle at center, #050505 0%, #05070A 60%, #000000 100%);
+}
+
+.text-gradient-bronze {
+  background: linear-gradient(to right, var(--color-pagani-bronze), var(--color-pagani-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Custom Scrollbar ── */
+/* Works on Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8C6B3F;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A56A;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #8C6B3F transparent;
+}
+
+/* Explicit override for overflow containers like the modal */
+.scrollbar-themed {
+  scrollbar-width: thin;
+  scrollbar-color: #8C6B3F transparent;
+}
+
+.scrollbar-themed::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-themed::-webkit-scrollbar-track {
+  background: #0A0A0C;
+}
+
+.scrollbar-themed::-webkit-scrollbar-thumb {
+  background: #8C6B3F;
+  border-radius: 999px;
+}
+
+.scrollbar-themed::-webkit-scrollbar-thumb:hover {
+  background: #C9A56A;
+}
